@@ -4,21 +4,16 @@ With the rise of cyberattacks and system vulnerabilities, it is increasingly imp
 
 My proposal is to create a full SOC focused environment that consists of multiple integrated tools. This environment will include automated workstation image deployment, VPN tunneling for secure communication, and log forwarding into a centralized network for analysis by security analysts. Network activity will be continuously monitored to ensure secure communications and to track network traffic. File and folder activity will also be monitored to record who creates, edits, moves, or copies files. All of these components will be fully integrated into a centralized SOC environment. All tools used in this environment will be non-proprietary software.
 
-Scope:
+## Scope:
 A fog server will be built to deploy Windows images to client computers.
-
 
 Each Windows image will include tools that IT analysts can use to remotely access systems via RDP for troubleshooting purposes.
 
-
 A certificate authority (CA) will be created to ensure all communications are encrypted and to support secure LDAP (LDAPS).
-
 
 Network monitoring tools will be installed to provide intrusion detection and intrusion prevention (IDS/IPS) capabilities.
 
-
 Alerts will be generated when a user accesses a website without SSL encryption or attempts to visit a prohibited website.
-
 
 A test attacker system will be created to simulate attacks against domain-joined computers using different methods, with network traffic captured and analyzed using Wireshark.
 A centralized log analysis system will be implemented to analyze security events and generate alerts for vulnerabilities, unauthorized access attempts, and other suspicious activity.
