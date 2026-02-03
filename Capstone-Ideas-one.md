@@ -17,3 +17,9 @@ Alerts will be generated when a user accesses a website without SSL encryption o
 
 A test attacker system will be created to simulate attacks against domain-joined computers using different methods, with network traffic captured and analyzed using Wireshark.
 A centralized log analysis system will be implemented to analyze security events and generate alerts for vulnerabilities, unauthorized access attempts, and other suspicious activity.
+
+
+
+## Reference 
+
+Writer, Staff. “Less than Half of Firms Have a Security Team within Their Wider It Dep’t.” Frontier Enterprise, 30 Mar. 2021, www.frontier-enterprise.com/less-than-half-of-firms-have-a-security-team-within-their-wider-it-dept/. 
