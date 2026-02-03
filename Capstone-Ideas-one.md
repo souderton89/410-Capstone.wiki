@@ -1,5 +1,7 @@
 ## Idea 1 
 With the rise of cyberattacks and system vulnerabilities, it is increasingly important for enterprises to have a Security Operations Center (SOC) team. Despite this need, nearly 50% of organizations do not have a SOC due to cost constraints (Staff). Many enterprises are concerned about the overwhelming cost of operating a SOC, which can reach millions of dollars. The high price of tools such as Security Information and Event Management (SIEM) systems further increases the financial burden for organizations considering building a SOC.
+
+
 My proposal is to create a full SOC focused environment that consists of multiple integrated tools. This environment will include automated workstation image deployment, VPN tunneling for secure communication, and log forwarding into a centralized network for analysis by security analysts. Network activity will be continuously monitored to ensure secure communications and to track network traffic. File and folder activity will also be monitored to record who creates, edits, moves, or copies files. All of these components will be fully integrated into a centralized SOC environment. All tools used in this environment will be non-proprietary software.
 
 Scope:
