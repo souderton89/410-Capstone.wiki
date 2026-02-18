@@ -21,7 +21,7 @@ Has 2 interfaces
 Is the CA for domain
 
 ## RMM Tactical / mesh  Signed by the CA
-### serves as Remote Monitoring and Management tool. Each VM that gets created is automatically enrolled it its own hostname.
+### serves as Remote Monitoring and Management tool. Each VM that's gets created is automatically enrolled with its own hostname.
 
 ## Wazuh / files server signed By CA Login configured with Ldap
 
