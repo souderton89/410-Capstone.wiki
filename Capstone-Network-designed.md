@@ -32,19 +32,19 @@ These networks represent separated internal environments (e.g., workstations, la
 
 Additional Roles on Master VM
 
-## FOG Imaging Server
+* FOG Imaging Server
 
 Used for automated workstation image deployment
 
 Enables consistent system builds across the environment
 
-Secondary DNS Server
+* Secondary DNS Server
 
 Provides redundancy for domain name resolution
 
 Supports Active Directory functionality
 
-Suricata (Installed, Not Yet Configured)
+** Suricata (Installed, Not Yet Configured)
 
 Intended for network intrusion detection
 
