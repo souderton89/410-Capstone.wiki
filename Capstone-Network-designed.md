@@ -1,5 +1,5 @@
 ## Capstone SOC Infrastructure Overview
-## Master VM (Core Infrastructure Node)
+## Master VM 
 
 ### The Master VM acts as a central infrastructure server. It has two network interfaces to separate administrative traffic from client/DHCP traffic.
 
