@@ -15,12 +15,18 @@ Has 2 interfaces
 
 
 ## Active directory server with 1000 Users 
-### 
+### Holds the Keys for the wireguard configs 
 
 ## Certificate Server
 Is the CA for domain
 
-##
+## RMM Tactical / mesh  Signed by the CA
+### serves as Remote Monitoring and Management tool. Each VM that gets created is automatically enrolled it its own hostname.
+
+## Wazuh / files server signed By CA Login configured with Ldap
+
+ 
+
 
 
 
