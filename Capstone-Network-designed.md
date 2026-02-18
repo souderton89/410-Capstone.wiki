@@ -32,7 +32,7 @@ These networks represent separated internal environments (e.g., workstations, la
 
 Additional Roles on Master VM
 
-FOG Imaging Server
+## FOG Imaging Server
 
 Used for automated workstation image deployment
 
