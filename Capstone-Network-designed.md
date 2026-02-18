@@ -1,35 +1,172 @@
-## Master VM 
-Has 2 interfaces 
+Capstone SOC Infrastructure Overview
+🖥 Master VM (Core Infrastructure Node)
 
-### Interfaces ens18 Dev/domain admins 
-* 192.168.1.0/24
+The Master VM acts as a central infrastructure server. It has two network interfaces to separate administrative traffic from client/DHCP traffic.
 
-### Interface ens19 DHCP clients 
-* 192.168.20.0/24
-* 192.168.30.0/24
-* 192.168.100.0/24
+Network Interfaces
+🔹 ens18 – Administrative Network
 
-### FOG Images
-### Secondary DNS 
-### Suricata Installed but not configured 
+Subnet: 192.168.1.0/24
 
+Used by:
 
-## Active directory server with 1000 Users 
-### Holds the Keys for the wireguard configs 
+Domain Admins
 
-## Certificate Server
-Is the CA for domain
+Infrastructure management systems
 
-## RMM Tactical / mesh  Signed by the CA
-### serves as Remote Monitoring and Management tool. Each VM that's gets created is automatically enrolled with its own hostname.
+Secure internal services
 
-## Wazuh / files server signed By CA Login configured with Ldap
+This network is restricted to trusted systems and administrative access.
 
-## VPN each computer on the domain is assigned a wireguard account 
+🔹 ens19 – Client / Segmented Networks
 
- 
+Handles DHCP-based client networks and segmented environments:
 
+192.168.20.0/24
 
+192.168.30.0/24
+
+192.168.100.0/24
+
+These networks represent separated internal environments (e.g., workstations, lab systems, SOC testing zones).
+
+Additional Roles on Master VM
+
+FOG Imaging Server
+
+Used for automated workstation image deployment
+
+Enables consistent system builds across the environment
+
+Secondary DNS Server
+
+Provides redundancy for domain name resolution
+
+Supports Active Directory functionality
+
+Suricata (Installed, Not Yet Configured)
+
+Intended for network intrusion detection
+
+Will monitor traffic between internal segments
+
+Logs will forward to Wazuh for SOC analysis
+
+🏢 Active Directory Domain Controller
+
+The Active Directory server:
+
+Manages 1,000 domain users
+
+Handles:
+
+Authentication
+
+Authorization
+
+Group policy
+
+Identity management
+
+🔐 WireGuard Key Management
+
+This server also securely stores:
+
+WireGuard configuration files
+
+VPN key pairs for domain users
+
+Centralized VPN identity control
+
+The domain controller acts as the identity backbone of the environment.
+
+🔐 Certificate Authority (CA Server)
+
+This server functions as the internal Certificate Authority for the domain.
+
+It issues trusted certificates for:
+
+Domain servers
+
+Web services
+
+RMM tools
+
+Wazuh dashboard
+
+Internal HTTPS services
+
+All major services are signed by this CA to enforce encrypted, trusted communication.
+
+🛠 RMM (Tactical RMM / MeshCentral)
+
+Remote Monitoring and Management platform:
+
+Signed by internal CA
+
+Provides:
+
+Remote access
+
+Monitoring
+
+System management
+
+Automation
+
+Automatic Enrollment
+
+Every new VM:
+
+Automatically joins the domain
+
+Automatically enrolls into RMM
+
+Registers using its hostname
+
+Begins reporting system telemetry immediately
+
+This simulates enterprise device lifecycle management.
+
+📊 Wazuh (SIEM + File Server)
+
+Wazuh is the central SOC monitoring system.
+
+Features:
+
+Signed by internal CA
+
+LDAP login integrated with Active Directory
+
+Collects:
+
+Endpoint logs
+
+Authentication events
+
+File Integrity Monitoring
+
+Suricata alerts (planned)
+
+Acts as the central investigation and detection platform.
+
+🌐 WireGuard VPN Architecture
+
+Each domain computer:
+
+Is assigned a unique WireGuard account
+
+Receives individual VPN keys
+
+Can securely tunnel back to the SOC environment
+
+This ensures:
+
+Encrypted communication
+
+Controlled remote access
+
+Identity-based VPN authentication
 
 
 
