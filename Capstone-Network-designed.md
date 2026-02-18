@@ -1,10 +1,10 @@
-Capstone SOC Infrastructure Overview
-🖥 Master VM (Core Infrastructure Node)
+## Capstone SOC Infrastructure Overview
+## Master VM (Core Infrastructure Node)
 
-The Master VM acts as a central infrastructure server. It has two network interfaces to separate administrative traffic from client/DHCP traffic.
+###The Master VM acts as a central infrastructure server. It has two network interfaces to separate administrative traffic from client/DHCP traffic.
 
 Network Interfaces
-🔹 ens18 – Administrative Network
+* ens18 – Administrative Network
 
 Subnet: 192.168.1.0/24
 
@@ -18,7 +18,7 @@ Secure internal services
 
 This network is restricted to trusted systems and administrative access.
 
-🔹 ens19 – Client / Segmented Networks
+* ens19 – Client / Segmented Networks
 
 Handles DHCP-based client networks and segmented environments:
 
@@ -52,7 +52,7 @@ Will monitor traffic between internal segments
 
 Logs will forward to Wazuh for SOC analysis
 
-🏢 Active Directory Domain Controller
+## Active Directory Domain Controller
 
 The Active Directory server:
 
@@ -68,7 +68,7 @@ Group policy
 
 Identity management
 
-🔐 WireGuard Key Management
+## WireGuard Key Management
 
 This server also securely stores:
 
@@ -80,7 +80,7 @@ Centralized VPN identity control
 
 The domain controller acts as the identity backbone of the environment.
 
-🔐 Certificate Authority (CA Server)
+## Certificate Authority (CA Server)
 
 This server functions as the internal Certificate Authority for the domain.
 
@@ -98,7 +98,7 @@ Internal HTTPS services
 
 All major services are signed by this CA to enforce encrypted, trusted communication.
 
-🛠 RMM (Tactical RMM / MeshCentral)
+## RMM (Tactical RMM / MeshCentral)
 
 Remote Monitoring and Management platform:
 
@@ -128,7 +128,7 @@ Begins reporting system telemetry immediately
 
 This simulates enterprise device lifecycle management.
 
-📊 Wazuh (SIEM + File Server)
+## Wazuh (SIEM + File Server)
 
 Wazuh is the central SOC monitoring system.
 
@@ -150,7 +150,7 @@ Suricata alerts (planned)
 
 Acts as the central investigation and detection platform.
 
-🌐 WireGuard VPN Architecture
+## WireGuard VPN Architecture
 
 Each domain computer:
 
