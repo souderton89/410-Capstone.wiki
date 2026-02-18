@@ -25,6 +25,8 @@ Is the CA for domain
 
 ## Wazuh / files server signed By CA Login configured with Ldap
 
+## VPN each computer on the domain is assigned a wireguard account 
+
  
 
 
