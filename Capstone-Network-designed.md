@@ -174,3 +174,7 @@ Email is sent when a computer access the network
 
 
 <img width="1302" height="921" alt="image" src="https://github.com/user-attachments/assets/c407e018-8022-4de2-8ddb-19db952d5c0a" />
+
+
+<img width="1360" height="532" alt="{6ED456CA-9FD4-4777-B728-6A8B95B29564}" src="https://github.com/user-attachments/assets/7dc71b00-a2da-4e45-bb49-98ba2fabc422" />
+
