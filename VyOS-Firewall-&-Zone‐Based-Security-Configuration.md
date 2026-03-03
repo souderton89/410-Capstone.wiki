@@ -1,6 +1,7 @@
 VyOS Firewall Ruleset Documentation
+Host
 
-Host: CAPSTONE-FW01
+CAPSTONE-FW01
 
 Overview
 
@@ -16,8 +17,19 @@ SOC
 
 Each zone pair uses a dedicated ruleset. All rulesets follow a default drop model with stateful inspection enabled.
 
-Ruleset Breakdown
-WAN-to-ADMINS
+Firewall Model
+
+All zone transitions use:
+
+Default action: drop
+
+Stateful inspection using connection tracking
+
+Explicit rule-based allow model
+
+This means all traffic is denied unless specifically allowed.
+
+WAN to ADMINS
 Rules
 
 Rule 1: accept all with connection state established
@@ -26,11 +38,13 @@ Default action: drop
 
 Explanation
 
-This ruleset allows return traffic from WAN to ADMINS only if the connection was already established by ADMINS. All new inbound traffic from WAN is dropped.
+This ruleset allows return traffic from WAN to ADMINS only if the session was initiated from ADMINS.
+
+All new inbound traffic from WAN is dropped.
 
 This prevents direct internet access into the administrative network.
 
-WAN-to-SOC
+WAN to SOC
 Rules
 
 Rule 1: accept all with connection state established
@@ -39,9 +53,11 @@ Default action: drop
 
 Explanation
 
-This allows return traffic from WAN to SOC for sessions initiated by SOC. No unsolicited inbound traffic from WAN is allowed into SOC.
+This ruleset allows return traffic from WAN to SOC for sessions initiated by SOC.
 
-ADMINS-to-SOC
+No unsolicited inbound traffic from WAN is allowed into SOC.
+
+ADMINS to SOC
 Rules
 
 Rule 1: accept all with connection state established
@@ -56,11 +72,13 @@ Observed Counters
 
 Explanation
 
-This ruleset allows established return traffic between ADMINS and SOC. The packet counters confirm traffic is flowing between these zones and stateful inspection is functioning correctly.
+This ruleset allows established return traffic between ADMINS and SOC.
+
+The packet counters confirm traffic is flowing between these zones and that stateful inspection is working correctly.
 
 No new connections are explicitly allowed unless defined elsewhere.
 
-ADMINS-to-WAN
+ADMINS to WAN
 Rules
 
 Rule 1: accept all with connection state established
@@ -73,9 +91,9 @@ Explanation
 
 This ruleset allows outbound internet access from the ADMINS network.
 
-Rule 10 effectively allows all source IP traffic outbound. Combined with Rule 1, this permits full outbound connectivity with stateful return traffic.
+Rule 10 allows all source IP traffic outbound. Combined with Rule 1, this permits full outbound connectivity with stateful return traffic.
 
-SOC-to-ADMINS
+SOC to ADMINS
 Rules
 
 Rule 1: accept all with connection state established
@@ -98,15 +116,17 @@ Observed Counters
 
 Explanation
 
-This ruleset allows SOC subnet 10.0.66.0/28 to query DNS server 192.168.6.10 using TCP or UDP port 53.
+This ruleset allows the SOC subnet 10.0.66.0/28 to query DNS server 192.168.6.10 using TCP or UDP port 53.
 
-Only DNS traffic is permitted from SOC to ADMINS. All other traffic between these zones is blocked.
+Only DNS traffic is permitted from SOC to ADMINS.
+
+All other traffic between these zones is blocked.
 
 Packet counters confirm DNS traffic is actively passing.
 
 This enforces least privilege communication between SOC and ADMINS.
 
-SOC-to-WAN
+SOC to WAN
 Rules
 
 Rule 1: accept all with connection state established
@@ -117,32 +137,40 @@ Default action: drop
 
 Explanation
 
-This allows SOC network outbound internet access and permits return traffic through stateful inspection.
+This allows the SOC network outbound internet access and permits return traffic through stateful inspection.
 
 Security Model Summary
 
-All zone transitions use a default drop policy.
+All zone transitions use a default drop policy
 
-Only explicitly defined traffic is allowed.
+Only explicitly defined traffic is allowed
 
-Stateful inspection using connection tracking is enabled in every ruleset through ct state established rules.
+Stateful inspection is enabled in every ruleset
 
-Inbound WAN traffic to internal networks is blocked unless part of an established session.
+Inbound WAN traffic to internal networks is blocked unless part of an established session
 
-SOC is restricted to DNS-only communication when accessing ADMINS.
+SOC is restricted to DNS-only communication when accessing ADMINS
 
-Lateral movement between internal zones is limited.
+Lateral movement between internal zones is limited
 
 Traffic Verification
 
 Based on firewall counters:
 
-ADMINS-to-SOC shows packet matches, confirming internal communication.
+ADMINS to SOC shows packet matches, confirming internal communication
 
-SOC-to-ADMINS DNS rule shows active matches, confirming DNS functionality.
+SOC to ADMINS DNS rule shows active matches, confirming DNS functionality
 
-WAN inbound rules show no unsolicited matches.
+WAN inbound rules show no unsolicited matches
 
+This confirms:
 
+Zone bindings are correct
+
+Stateful return traffic is functioning
+
+DNS between SOC and ADMINS is operational
+
+Internet exposure is controlled
 
 <img width="1001" height="1032" alt="image" src="https://github.com/user-attachments/assets/31171a9d-b2db-4670-8914-bc079de615d3" />
