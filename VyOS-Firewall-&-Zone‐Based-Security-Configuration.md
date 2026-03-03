@@ -1,8 +1,8 @@
-VyOS Firewall Ruleset Documentation
+## VyOS Firewall Ruleset Documentation
 Host: CAPSTONE-FW01
 Overview
 
-This document explains the active IPv4 firewall rules configured on CAPSTONE-FW01 using VyOS zone-based firewalling.
+## This document explains the active IPv4 firewall rules configured on CAPSTONE-FW01 using VyOS zone-based firewalling.
 
 Zones
 WAN
@@ -16,7 +16,7 @@ All rulesets follow a default drop model with stateful inspection enabled.
 WAN to ADMINS
 Rules
 
-Rule 1: accept all with connection state established
+## Rule 1: accept all with connection state established
 Default action: drop
 
 Explanation
