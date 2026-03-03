@@ -1,8 +1,5 @@
 VyOS Firewall Ruleset Documentation
-Host
-
-CAPSTONE-FW01
-
+Host: CAPSTONE-FW01
 Overview
 
 This document explains the active IPv4 firewall rules configured on CAPSTONE-FW01 using VyOS zone-based firewalling.
