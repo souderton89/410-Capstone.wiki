@@ -1,201 +1,147 @@
-VyOS Firewall & Zone-Based Security Configuration
+VyOS Firewall Ruleset Documentation
 
-Project: CAPSTONE-FW01
-Role: Perimeter / Segmentation Firewall
-Platform: VyOS
+Host: CAPSTONE-FW01
 
-🧠 Overview
+Overview
 
-This VyOS firewall is configured using Zone-Based Firewalling to securely segment and control traffic between:
+This document explains the active IPv4 firewall rules configured on CAPSTONE-FW01 using VyOS zone-based firewalling.
 
-🌐 WAN – Internet-facing interface
+The firewall is segmented into three zones:
 
-🛠 ADMINS – Administrative management network
+WAN
 
-🛡 SOC – Security Operations Center network
+ADMINS
 
-Each zone pair uses a dedicated firewall ruleset.
+SOC
 
-📌 Zone Policy Design
+Each zone pair uses a dedicated ruleset. All rulesets follow a default drop model with stateful inspection enabled.
 
-VyOS zone-policy works like this:
+Ruleset Breakdown
+WAN-to-ADMINS
+Rules
 
-Traffic going FROM <SOURCE-ZONE>
-INTO <DESTINATION-ZONE>
-uses <RULESET>
+Rule 1: accept all with connection state established
 
-Think of it as:
+Default action: drop
 
-TO <- FROM
+Explanation
 
-Example:
+This ruleset allows return traffic from WAN to ADMINS only if the connection was already established by ADMINS. All new inbound traffic from WAN is dropped.
 
-WAN <- ADMINS
+This prevents direct internet access into the administrative network.
 
-Means:
-Traffic coming from ADMINS going into WAN.
+WAN-to-SOC
+Rules
 
-🔥 Configured Firewall Rulesets
+Rule 1: accept all with connection state established
 
-Below are the implemented rulesets and their purpose.
+Default action: drop
 
-1️⃣ WAN → ADMINS
+Explanation
 
-Ruleset: WAN-to-ADMINS
+This allows return traffic from WAN to SOC for sessions initiated by SOC. No unsolicited inbound traffic from WAN is allowed into SOC.
 
-Rule 1: accept ct state established
-Default: drop
-Purpose:
+ADMINS-to-SOC
+Rules
 
-Allows return traffic for connections initiated by ADMINS.
+Rule 1: accept all with connection state established
 
-Blocks all unsolicited inbound WAN traffic.
+Default action: drop
 
-✅ Secure by default
-🚫 No inbound admin exposure from the internet
+Observed Counters
 
-2️⃣ WAN → SOC
+2 packets matched
 
-Ruleset: WAN-to-SOC
+156 bytes processed
 
-Rule 1: accept ct state established
-Default: drop
-Purpose:
+Explanation
 
-Allows return traffic from internet connections initiated by SOC.
+This ruleset allows established return traffic between ADMINS and SOC. The packet counters confirm traffic is flowing between these zones and stateful inspection is functioning correctly.
 
-Blocks direct internet access into SOC.
+No new connections are explicitly allowed unless defined elsewhere.
 
-3️⃣ ADMINS → SOC
+ADMINS-to-WAN
+Rules
 
-Ruleset: ADMINS-to-SOC
+Rule 1: accept all with connection state established
 
-Rule 1: accept ct state established
-Default: drop
-Purpose:
-
-Allows existing connection traffic.
-
-Prevents uncontrolled lateral movement.
-
-4️⃣ ADMINS → WAN
-
-Ruleset: ADMINS-to-WAN
-
-Rule 1: accept ct state established
 Rule 10: accept ip saddr 0.0.0.0/0
-Default: drop
-Purpose:
 
-Allows admin network internet access.
+Default action: drop
 
-Allows return traffic.
+Explanation
 
-⚠ This effectively allows ADMINS outbound internet access.
+This ruleset allows outbound internet access from the ADMINS network.
 
-5️⃣ SOC → ADMINS
+Rule 10 effectively allows all source IP traffic outbound. Combined with Rule 1, this permits full outbound connectivity with stateful return traffic.
 
-Ruleset: SOC-to-ADMINS
+SOC-to-ADMINS
+Rules
 
-Rule 1: accept ct state established
-Rule 10: accept tcp_udp to 192.168.6.10 port 53 from 10.0.66.0/28
-Default: drop
-Purpose:
+Rule 1: accept all with connection state established
 
-Allows SOC network to query DNS server (192.168.6.10).
+Rule 10: accept tcp_udp traffic
 
-Only DNS (TCP/UDP 53) allowed.
+Destination IP: 192.168.6.10
 
-Everything else blocked.
+Destination Port: 53
 
-✅ Controlled service-based access
-🔒 Principle of least privilege enforced
+Source IP: 10.0.66.0/28
 
-6️⃣ SOC → WAN
+Default action: drop
 
-Ruleset: SOC-to-WAN
+Observed Counters
 
-Rule 1: accept ct state established
+2 packets matched
+
+112 bytes processed
+
+Explanation
+
+This ruleset allows SOC subnet 10.0.66.0/28 to query DNS server 192.168.6.10 using TCP or UDP port 53.
+
+Only DNS traffic is permitted from SOC to ADMINS. All other traffic between these zones is blocked.
+
+Packet counters confirm DNS traffic is actively passing.
+
+This enforces least privilege communication between SOC and ADMINS.
+
+SOC-to-WAN
+Rules
+
+Rule 1: accept all with connection state established
+
 Rule 10: accept ip saddr 0.0.0.0/0
-Default: drop
-Purpose:
 
-Allows SOC internet access.
+Default action: drop
 
-Allows return traffic.
+Explanation
 
-🛡 Security Model
+This allows SOC network outbound internet access and permits return traffic through stateful inspection.
 
-This firewall follows:
+Security Model Summary
 
-✔ Default Drop policy everywhere
+All zone transitions use a default drop policy.
 
-✔ Explicit service-based access
+Only explicitly defined traffic is allowed.
 
-✔ Stateful inspection (connection tracking)
+Stateful inspection using connection tracking is enabled in every ruleset through ct state established rules.
 
-✔ Controlled DNS access between zones
+Inbound WAN traffic to internal networks is blocked unless part of an established session.
 
-✔ No direct WAN-to-internal exposure
+SOC is restricted to DNS-only communication when accessing ADMINS.
 
-🔍 Packet Observations
+Lateral movement between internal zones is limited.
 
-From the firewall counters:
+Traffic Verification
 
-SOC → ADMINS DNS rule shows active packet matches.
+Based on firewall counters:
 
-Established rules show traffic flow working.
+ADMINS-to-SOC shows packet matches, confirming internal communication.
 
-No unexpected WAN inbound traffic observed.
+SOC-to-ADMINS DNS rule shows active matches, confirming DNS functionality.
 
-This confirms:
-
-DNS communication is functioning.
-
-Zone bindings are correct.
-
-Stateful return traffic is operational.
-
-🧱 Architecture Diagram (Logical)
-          [ WAN ]
-             |
-        ----------------
-        |              |
-    [ ADMINS ]     [ SOC ]
-
-Controlled access:
-
-ADMINS → WAN ✅
-
-SOC → WAN ✅
-
-SOC → ADMINS (DNS only) ✅
-
-WAN → Internal ❌ (blocked except established)
-
-🎯 Design Principles Used
-
-Zero Trust segmentation
-
-Least Privilege
-
-Stateful filtering
-
-Explicit service allow rules
-
-No implicit trust between zones
-
-🚀 Next Possible Improvements
-
-Add logging to default drop rules
-
-Restrict outbound internet by service instead of any/any
-
-Add IDS/IPS inspection for SOC traffic
-
-Implement rate limiting for DNS
-
-
+WAN inbound rules show no unsolicited matches.
 
 
 
