@@ -8,6 +8,7 @@ Zones
 WAN
 ADMINS
 SOC
+CLIENTS
 Firewall Architecture
 
 Each zone pair uses a dedicated ruleset.
@@ -19,7 +20,7 @@ Rules
 ## Rule 1: accept all with connection state established
 Default action: drop
 
-Explanation
+## Explanation
 
 Allows return traffic from WAN to ADMINS only if initiated from ADMINS.
 All new inbound WAN traffic is dropped.
@@ -121,4 +122,6 @@ Zone bindings are correct.
 Stateful return traffic is functioning.
 DNS between SOC and ADMINS is operational.
 Internet exposure is controlled.
+
+
 <img width="1001" height="1032" alt="image" src="https://github.com/user-attachments/assets/31171a9d-b2db-4670-8914-bc079de615d3" />
