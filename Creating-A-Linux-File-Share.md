@@ -6,9 +6,10 @@ created a user that will host the share folder
 <img width="273" height="52" alt="image" src="https://github.com/user-attachments/assets/59bf1a11-064e-4fe8-8e28-f0e6a2393433" />
 
 
-## Made sure the realm is discoverable 
-<img width="641" height="441" alt="image" src="https://github.com/user-attachments/assets/e51a7179-f055-44e8-827e-602dc101926d" />
-<img width="1042" height="88" alt="image" src="https://github.com/user-attachments/assets/9e99a291-8a90-445f-8c7f-b8fa38dc4f28" />
+## Made sure the realm is discoverable. And do not joined with realm join!!!
+<img width="546" height="25" alt="image" src="https://github.com/user-attachments/assets/cecc213c-4217-4e3d-a59f-da23fb45b930" />
+<img width="935" height="591" alt="image" src="https://github.com/user-attachments/assets/8eb7e375-8580-467d-8147-1b36072657e5" />
+
 
 ## Make sure the realm is there 
 realm list
