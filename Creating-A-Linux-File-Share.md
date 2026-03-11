@@ -8,3 +8,4 @@ created a user that will host the share folder
 
 Made sure the realm is discoverable 
 <img width="641" height="441" alt="image" src="https://github.com/user-attachments/assets/e51a7179-f055-44e8-827e-602dc101926d" />
+<img width="1042" height="88" alt="image" src="https://github.com/user-attachments/assets/9e99a291-8a90-445f-8c7f-b8fa38dc4f28" />
