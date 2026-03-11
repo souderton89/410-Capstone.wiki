@@ -50,3 +50,7 @@ You've built the building. Now hand the keys to the Domain Admin and let them se
 
 ``sudo semanage fcontext -a -t samba_share_t "/home/share/srv/samba/share(/.*)?"
 sudo restorecon -Rv /home/share/srv/samba/share``
+
+## Open firewall
+sudo firewall-cmd --add-service=samba --permanent
+sudo firewall-cmd --reload
