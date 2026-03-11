@@ -1,84 +1,48 @@
-Creating a Linux File Share on Rocky Linux (Samba + Active Directory)
+Creating a Linux File Share on Rocky Linux Using Samba and Active Directory
 
-This guide explains how to configure a Linux Samba file server on Rocky Linux that integrates with an Active Directory domain using Winbind instead of SSSD.
+This guide explains how to configure a Samba file share on Rocky Linux that authenticates users through Active Directory using Winbind instead of SSSD.
 
-The file server will:
+The server will:
 
-Provide a Samba SMB file share
+Host a Linux SMB file share
 
-Authenticate users using Active Directory
+Authenticate users with Active Directory
 
 Use Winbind for domain authentication
 
-Disable SSSD to avoid conflicts
+Disable SSSD to prevent conflicts
 
 Install Required Packages
 
-First install the required packages needed for:
-
-Samba file sharing
-
-Active Directory integration
-
-Kerberos authentication
-
-Winbind domain authentication
+Install all packages required for Samba, Kerberos authentication, and Active Directory integration.
 
 Run the following command:
 
-sudo dnf install -y \
-realmd \
-adcli \
-samba-common \
-samba-common-tools \
-samba-winbind-clients \
-samba-winbind \
-samba-winbind-krb5-locator \
-krb5-workstation \
-samba \
-oddjob \
-oddjob-mkhomedir
-Package Purpose
+sudo dnf install -y realmd adcli samba-common samba-common-tools samba-winbind-clients samba-winbind samba-winbind-krb5-locator krb5-workstation samba oddjob oddjob-mkhomedir
 
-realmd
-Allows Linux systems to discover and interact with Active Directory domains.
+These packages provide:
 
-adcli
-Used to join the system to Active Directory.
+realmd → Discovers and joins Active Directory domains
 
-samba
-Provides SMB file sharing services.
+adcli → Performs domain join operations
 
-samba-common / samba-common-tools
-Core Samba utilities and configuration tools.
+samba → Provides SMB file sharing services
 
-samba-winbind
-Allows Linux to authenticate Active Directory users.
+samba-winbind → Allows Linux to authenticate AD users
 
-samba-winbind-clients
-Client utilities for Winbind authentication.
+krb5-workstation → Kerberos authentication tools
 
-samba-winbind-krb5-locator
-Allows Kerberos authentication to locate domain controllers.
-
-krb5-workstation
-Provides Kerberos tools required for domain authentication.
-
-oddjob
-Service used to create user home directories.
-
-oddjob-mkhomedir
-Automatically creates home directories for domain users.
+oddjob / oddjob-mkhomedir → Automatically creates home directories for users
 
 Create the Directory for the File Share
 
-Create the directory that will be shared by Samba.
+Create the directory that will host the Samba share.
 
 Example directory used in this setup:
 
 /home/share/srv/samba/share
 
-You can verify your current directory with:
+Verify the directory location:
 
 pwd
 
@@ -86,54 +50,53 @@ Example output:
 
 /home/share/srv/samba/share
 
-This directory will later be referenced in the Samba configuration file (smb.conf).
+This directory will later be referenced in the Samba configuration file (/etc/samba/smb.conf).
 
-Discover the Active Directory Realm
+Make Sure the Active Directory Realm Is Discoverable
 
-Before joining the system to the domain, verify that the domain is discoverable.
+Before joining the domain, verify that the system can discover the Active Directory realm.
 
 Run:
 
 realm discover CAPSTONE01.LOCAL
 
-This confirms:
+If discovery works correctly, the command will return information about:
 
-DNS is working
+Domain name
 
-The domain controller is reachable
+Domain controller
 
-The system can see the AD realm
+Supported client software
 
 If discovery fails, check:
 
 DNS configuration
 
-Network connectivity
-
 Firewall rules
 
-Join the System to the Active Directory Domain Using Winbind
+Network connectivity to the domain controller
 
-Join the domain using the Winbind client software.
+Join the System to Active Directory Using Winbind
 
-Important:
-This setup intentionally uses Winbind instead of SSSD.
+Join the Linux server to the Active Directory domain.
 
-Run the following command:
+Use the Winbind client software instead of SSSD.
+
+Run:
 
 sudo realm join --client-software=winbind -U Administrator CAPSTONE01.LOCAL
 
 Explanation:
 
-realm join joins the machine to Active Directory
+realm join joins the system to the domain
 
 --client-software=winbind forces the system to use Winbind
 
--U Administrator uses a domain administrator account
+-U Administrator specifies the domain administrator account
 
-CAPSTONE01.LOCAL is the AD domain
+CAPSTONE01.LOCAL is the Active Directory domain
 
-After running the command, you will be prompted for the Administrator password.
+You will be prompted to enter the Administrator password.
 
 Verify the Winbind Service
 
@@ -143,77 +106,88 @@ Run:
 
 sudo systemctl status winbind
 
-Expected result:
+Expected output should show:
 
-Service should be active (running)
-
-Winbind should report it is ready to serve connections.
-
-Example indicator:
-
-winbindd: ready to serve connections
+active (running)
 
 Winbind handles:
 
-Domain user authentication
+Domain authentication
 
 Mapping Windows users to Linux users
 
 Allowing domain users to access Samba shares
 
-Verify the Samba Service
+Verify the Samba SMB Service
 
-Next confirm that the Samba SMB service is running.
+Confirm that the Samba SMB service is running.
 
 Run:
 
 sudo systemctl status smb
 
-Expected output:
+Expected result:
 
 Active: active (running)
 
-The SMB service allows Windows and Linux clients to access the file share over the network.
+The SMB service allows Windows and Linux systems to access the shared directory.
 
 Verify the Domain Realm Configuration
 
-After joining the domain, verify that the system is correctly registered with the realm.
+Check that the system is successfully joined to the domain.
 
 Run:
 
 realm list
 
-This command should display:
+This command should display the Active Directory configuration including:
 
-Domain name
+Realm name
 
-Domain controller information
+Domain information
 
-Login policies
-
-Client software (Winbind)
+Client software being used
 
 Example expected output section:
 
 realm-name: CAPSTONE01.LOCAL
 configured: kerberos-member
 client-software: winbind
-
-This confirms the machine is successfully joined to Active Directory.
-
 Disable SSSD
 
-Because this configuration uses Winbind, the SSSD service must be disabled.
+Because this setup uses Winbind, the SSSD service must be disabled.
 
-SSSD and Winbind cannot manage authentication at the same time.
+Running both services can cause authentication conflicts.
 
-Disable SSSD with:
+Stop and disable SSSD:
 
 sudo systemctl stop sssd
 sudo systemctl disable sssd
 
-This ensures that:
+This ensures that Winbind is the only authentication provider for the system.
 
-Winbind is the only authentication provider
+Result
 
-No conflicts occur with domain user lookups
+After completing these steps, the Rocky Linux system will:
+
+Be joined to the CAPSTONE01.LOCAL Active Directory domain
+
+Authenticate users through Winbind
+
+Run the Samba SMB service
+
+Host a network file share
+
+Allow Active Directory users to access the share
+
+This configuration allows the Linux server to function as a domain-integrated file server in an enterprise environment.
+
+If you want, I can also give you a second GitHub section that most professors expect, which would include:
+
+## Configure smb.conf
+## Set Share Permissions
+## Test Domain Authentication
+## Test SMB Access from Windows
+## Troubleshooting Winbind
+
+Those are usually required for a complete Linux file server lab write-up.
