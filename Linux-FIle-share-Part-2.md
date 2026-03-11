@@ -40,6 +40,11 @@ sudo dnf -y install policycoreutils-python-utils
 sudo semanage fcontext -a -t samba_share_t "/home/share/srv/samba/share(/.*)?"
 sudo restorecon -Rv /home/share/srv/samba/share``
 
+``sudo chmod 755 /home/share/``
+<img width="553" height="381" alt="image" src="https://github.com/user-attachments/assets/ee3bdc90-ab6d-4d43-93b1-ad78d0e9eb01" />
+
+
+
 ## semanage fcontext -a -t samba_share_t "/home/share/srv/samba/share(/.*)?"
 This is you telling SELinux personally — "I know what I'm doing, this folder is a legitimate Samba share, stop blocking it." Without this SELinux will quietly deny access and you'll spend hours wondering why permissions look correct but nothing works. Been there, done that.
 restorecon -Rv /home/share/srv/samba/share
