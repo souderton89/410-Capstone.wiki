@@ -1,23 +1,3 @@
-
-created a user that will host the share folder 
-
-<img width="273" height="52" alt="image" src="https://github.com/user-attachments/assets/59bf1a11-064e-4fe8-8e28-f0e6a2393433" />
-
-
-## Made sure the realm is discoverable. And do not joined with realm join!!!
-<img width="546" height="25" alt="image" src="https://github.com/user-attachments/assets/cecc213c-4217-4e3d-a59f-da23fb45b930" />
-<img width="935" height="591" alt="image" src="https://github.com/user-attachments/assets/8eb7e375-8580-467d-8147-1b36072657e5" />
-
-
-## Make sure the realm is there 
-realm list
-
-## Make sure sssd is disabled
-sudo systemctl stop sssd
-sudo systemctl disable sssd
-
-
-
 ## Creating a Linux File Share on Rocky Linux (Samba + Active Directory)
 
 This guide explains how to configure a Linux Samba file server on Rocky Linux that integrates with an Active Directory domain using Winbind instead of SSSD.
@@ -97,6 +77,8 @@ Automatically creates home directories for domain users.
 
 ## Create the Directory for the File Share
 
+<img width="273" height="52" alt="image" src="https://github.com/user-attachments/assets/59bf1a11-064e-4fe8-8e28-f0e6a2393433" />
+
 Create the directory that will be shared by Samba.
 
 Example directory used in this setup:
@@ -115,6 +97,9 @@ This directory will later be referenced in the Samba configuration file (smb.con
 
 
 ## Discover the Active Directory Realm
+
+<img width="546" height="25" alt="image" src="https://github.com/user-attachments/assets/cecc213c-4217-4e3d-a59f-da23fb45b930" />
+<img width="935" height="591" alt="image" src="https://github.com/user-attachments/assets/8eb7e375-8580-467d-8147-1b36072657e5" />
 
 Before joining the system to the domain, verify that the domain is discoverable.
 
