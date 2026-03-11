@@ -12,3 +12,7 @@ created a user that will host the share folder
 
 ## Make sure the realm is there 
 realm list
+
+## Make sure sssd is disabled
+sudo systemctl stop sssd
+sudo systemctl disable sssd
