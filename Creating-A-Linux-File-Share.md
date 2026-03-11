@@ -233,3 +233,5 @@ This ensures that:
 Winbind is the only authentication provider
 
 No conflicts occur with domain user lookups
+
+<img width="525" height="431" alt="image" src="https://github.com/user-attachments/assets/92a14327-55f2-4e68-a15c-7c7e91eb4581" />
