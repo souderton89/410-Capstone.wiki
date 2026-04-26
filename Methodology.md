@@ -22,6 +22,7 @@ https://github.com/souderton89/410-Capstone/wiki/Creating-A-Linux-File-Share
 https://github.com/souderton89/410-Capstone/wiki/WAZUH-INDEXER
 2. A Wazuh Manager server was configured to collect and process logs from 
    all enrolled endpoints.
+https://github.com/souderton89/410-Capstone/wiki/WAZUH-SERVER
 3. A Wazuh Dashboard was set up to provide SOC analysts with a visual 
    interface for investigating alerts and monitoring the environment.
 4. An RMM (Remote Monitoring and Management) server was deployed to allow 
