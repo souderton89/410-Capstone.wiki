@@ -25,6 +25,7 @@ https://github.com/souderton89/410-Capstone/wiki/WAZUH-INDEXER
 https://github.com/souderton89/410-Capstone/wiki/WAZUH-SERVER
 3. A Wazuh Dashboard was set up to provide SOC analysts with a visual 
    interface for investigating alerts and monitoring the environment.
+https://github.com/souderton89/410-Capstone/wiki/Wazuh-Dashboard 
 4. An RMM (Remote Monitoring and Management) server was deployed to allow 
    SOC users to remotely access and manage domain computers.
 5. An SNMP server was configured to poll all servers and infrastructure 
