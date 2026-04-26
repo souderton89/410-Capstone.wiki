@@ -183,7 +183,7 @@ to generate realistic attack telemetry for SOC detection and analysis.
 - Port scanning and service enumeration (Nmap)
 - Brute-force attacks against SSH, RDP, and SMB (Hydra)
 - Kerberos password spraying (Kerbrute)
-- AS-REP Roasting against domain accounts (Impacket)
+- DDOS attacks
 - Lateral movement via Pass-the-Hash and SMBExec
 - Simulated data exfiltration to trigger Suricata rules
 
