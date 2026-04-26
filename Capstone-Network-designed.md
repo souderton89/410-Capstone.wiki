@@ -170,9 +170,6 @@ Identity-based VPN authentication
 
 Email is sent when a computer access the network
 
-
-## Kali Attacker
-
 ## Kali Attacker
 
 The Kali Linux attacker VM simulates a threat actor operating within the lab environment
