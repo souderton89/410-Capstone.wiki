@@ -5,6 +5,8 @@
    authentication and DNS for the domain.
 2. A Linux server was deployed to handle DNS forwarding and DHCP, ensuring 
    clients resolve domain names without querying the AD controller directly.
+https://github.com/souderton89/410-Capstone/wiki/DHCP
+
 3. A file share server was built to store databases and shared lab resources.
 https://github.com/souderton89/410-Capstone/wiki/Creating-A-Linux-File-Share
 
