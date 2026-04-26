@@ -4,7 +4,7 @@
 # Usage: sudo bash dhcp-dns-setup.sh
 set -euo pipefail
 
-# ─── EDIT THESE ───────────────────────────────────────────────
+# EDIT THESE 
 NIC_PRIMARY="enp6s18"
 NIC_SECONDARY="enp6s19"
 GATEWAY="192.168.1.4"
@@ -17,7 +17,7 @@ SUBNET_MASK="255.255.255.0"
 RANGE_START="192.168.1.100"
 RANGE_END="192.168.1.200"
 ROUTER="192.168.1.1"
-# ──────────────────────────────────────────────────────────────
+# 
 
 echo "==> [1/5] Configuring firewalld..."
 firewall-cmd --permanent --zone=public --add-masquerade
