@@ -174,6 +174,7 @@ Email is sent when a computer access the network
 ## Kali Attacker
 
 -- The Kali Linux attacker VM simulates a threat actor operating within or against the lab environment. 
+
 -- It is used to generate realistic attack telemetry for SOC detection and analysis.
 
 
