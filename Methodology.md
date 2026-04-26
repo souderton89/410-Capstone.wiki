@@ -14,6 +14,8 @@ https://github.com/souderton89/410-Capstone/wiki/Creating-A-Linux-File-Share
    accounts and home directories.
 5. A Certificate Authority (CA) server was set up to issue and sign trusted 
    certificates for internal services.
+https://github.com/souderton89/410-Capstone/wiki/CA
+
 6. An Ansible server was deployed to automate configuration and provisioning 
    across the environment.
 
