@@ -173,9 +173,22 @@ Email is sent when a computer access the network
 
 ## Kali Attacker
 
--- The Kali Linux attacker VM simulates a threat actor operating within or against the lab environment. 
+## Kali Attacker
 
--- It is used to generate realistic attack telemetry for SOC detection and analysis.
+The Kali Linux attacker VM simulates a threat actor operating within the lab environment
+to generate realistic attack telemetry for SOC detection and analysis.
+
+- Connected to the segmented client network (192.168.100.0/24)
+- Simulates an internal threat actor or compromised endpoint
+- Traffic is visible to Suricata and logged to Wazuh
+
+### Planned Attacks
+- Port scanning and service enumeration (Nmap)
+- Brute-force attacks against SSH, RDP, and SMB (Hydra)
+- Kerberos password spraying (Kerbrute)
+- AS-REP Roasting against domain accounts (Impacket)
+- Lateral movement via Pass-the-Hash and SMBExec
+- Simulated data exfiltration to trigger Suricata rules
 
 
 
