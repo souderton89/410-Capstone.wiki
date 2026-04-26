@@ -1,6 +1,6 @@
 ## Infrastructure Setup
 
-### Core Domain Services
+## Core Domain Services
 1. A Windows Active Directory server was configured to provide centralized 
    authentication and DNS for the domain.
 2. A Linux server was deployed to handle DNS forwarding and DHCP, ensuring 
@@ -17,8 +17,9 @@ https://github.com/souderton89/410-Capstone/wiki/Creating-A-Linux-File-Share
 6. An Ansible server was deployed to automate configuration and provisioning 
    across the environment.
 
-### SOC Infrastructure
+## SOC Infrastructure
 1. A Wazuh Indexer server was provisioned to store and index security event data.
+https://github.com/souderton89/410-Capstone/wiki/WAZUH-INDEXER
 2. A Wazuh Manager server was configured to collect and process logs from 
    all enrolled endpoints.
 3. A Wazuh Dashboard was set up to provide SOC analysts with a visual 
